@@ -87,19 +87,6 @@ npm run preview
 
 ---
 
-## Store Information
-
-| Detail | Info |
-|---|---|
-| Store Name | Central City Fashion |
-| Location | Axum, Tigray, Ethiopia |
-| Address | Near Ethio Telecom, Main Street |
-| Phone | +251 91 234 5678 |
-| Email | hello@centralcityfashion.et |
-| Hours | Mon–Sat: 9:00 AM – 8:00 PM / Sun: 11:00 AM – 5:00 PM |
-
----
-
 ## Customization
 
 All store-specific data (phone, email, address, WhatsApp link, product names, prices in ETB) is defined directly in the component files. To update:
