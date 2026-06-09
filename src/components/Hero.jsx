@@ -1,11 +1,14 @@
+import { useState } from 'react'
 import Typewriter from 'typewriter-effect'
 import './Hero.css'
 
-const WHATSAPP = 'https://wa.me/251912345678?text=Hello%2C%20I%27m%20interested%20in%20your%20collection'
+const TELEGRAM = 'https://t.me/+251912345678'
 
 const description = `Your curated wardrobe is waiting. Discover a sophisticated collection of jackets, trousers, shirts and footwear — sourced from the finest materials and designed for the modern man. Whether you're after tailored precision, premium denim, or minimalist footwear, every piece is crafted to elevate your standard. Visit us in the heart of Axum and experience style like never before.`
 
 export default function Hero() {
+  const [imgLoaded, setImgLoaded] = useState(false)
+
   return (
     <section id="home" className="hero">
 
@@ -46,7 +49,7 @@ export default function Hero() {
 
           <div className="hero__actions">
             <a href="#products" className="btn-primary">Shop Now</a>
-            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-outline">WhatsApp Us</a>
+            <a href={TELEGRAM} target="_blank" rel="noopener noreferrer" className="btn-outline">Telegram Us</a>
           </div>
 
           <div className="hero__stats">
@@ -67,7 +70,23 @@ export default function Hero() {
           </div>
         </div>
 
-
+        {/* Right — hero image */}
+        <div className="hero__right">
+          <div className={`hero__img-wrap ${imgLoaded ? 'hero__img-wrap--loaded' : ''}`}>
+            <img
+              src="src/assets/logo.png"
+              alt="Well-dressed man — Central City Fashion"
+              onLoad={() => setImgLoaded(true)}
+            />
+            {/* <div className="hero__img-badge">
+              <span className="hero__img-badge-year">2026</span>
+              <span className="hero__img-badge-text">New Collection</span>
+            </div> */}
+            <div className="hero__img-tag">
+              <span>📍</span> Axum, Tigray
+            </div>
+          </div>
+        </div>
 
       </div>
     </section>
