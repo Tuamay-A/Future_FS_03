@@ -25,7 +25,7 @@ function ThemeToggle({ dark, onToggle }) {
   )
 }
 
-export default function Header() {
+export default function Header({ onHomeClick }) {
   const [menuOpen, setMenuOpen]   = useState(false)
   const [scrolled, setScrolled]   = useState(false)
   const [dark, setDark]           = useState(true)
@@ -61,15 +61,25 @@ export default function Header() {
 
   const toggle = () => setDark(d => !d)
   const handleNavClick = (id) => {
+    if (id === 'home' && onHomeClick) {
+      onHomeClick()
+    }
     setActiveId(id)
     setMenuOpen(false)
+  }
+
+  const handleLogoClick = (e) => {
+    e.preventDefault()
+    if (onHomeClick) onHomeClick()
+    setActiveId('home')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <header className={`header ${scrolled ? 'header--scrolled' : ''}`}>
       <div className="container header__inner">
 
-        <a href="#home" className="header__logo">CENTRAL CITY FASHION</a>
+        <a href="#home" className="header__logo" onClick={handleLogoClick}>CENTRAL CITY FASHION</a>
 
         <nav className={`header__nav ${menuOpen ? 'header__nav--open' : ''}`}>
           <ul className="header__nav-list">
@@ -93,13 +103,13 @@ export default function Header() {
           </div>
 
           <a
-            href="https://wa.me/251912345678?text=Hello%2C%20I'm%20interested%20in%20your%20collection"
+            href="https://t.me/+251912345678"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary header__cta"
             onClick={() => setMenuOpen(false)}
           >
-            WhatsApp Us
+            Telegram Us
           </a>
         </nav>
 
