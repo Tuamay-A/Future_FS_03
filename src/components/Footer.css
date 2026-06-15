@@ -52,10 +52,10 @@
   color: #fff;
 }
 
-.footer__social--instagram:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
 .footer__social--facebook:hover  { background: #1877f2; }
 .footer__social--tiktok:hover    { background: #010101; color: #fff; border-color: #69c9d0; }
-.footer__social--whatsapp:hover  { background: #25d366; }
+.footer__social--telegram:hover  { background: #0088cc; }
 
 .footer__heading {
   font-size: 0.75rem;
