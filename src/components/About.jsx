@@ -1,10 +1,13 @@
+import useScrollReveal from '../useScrollReveal'
 import './About.css'
 
 export default function About() {
+  const imgRef     = useScrollReveal()
+  const contentRef = useScrollReveal()
   return (
     <section id="about" className="about">
       <div className="container about__inner">
-        <div className="about__image-wrap">
+        <div ref={imgRef} className="about__image-wrap reveal-left">
           <img
             src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&q=80"
             alt="Central City Fashion store interior"
@@ -16,7 +19,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="about__content">
+        <div ref={contentRef} className="about__content reveal-right">
           <p className="section-label">Our Story</p>
           <h2 className="section-title">Born in Axum. Built for the Modern Man.</h2>
           <div className="gold-divider" />
